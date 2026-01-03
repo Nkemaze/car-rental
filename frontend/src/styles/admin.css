@@ -1,0 +1,410 @@
+/* --- Core Layout --- */
+.admin-layout {
+  display: flex;
+  min-height: 100vh;
+  background-color: #F9FAFB; /* Light background from images */
+}
+
+.admin-sidebar {
+  width: 260px;
+  background: white;
+  border-right: 1px solid #E5E7EB;
+  display: flex;
+  flex-direction: column;
+  padding: 32px 20px;
+  position: fixed;
+  height: 90vh;
+  z-index: 100;
+}
+
+.admin-main {
+  margin-left: 260px;
+  flex: 1;
+  padding: 48px; /* Increased padding for a cleaner look */
+}
+
+/* --- Sidebar Branding & Nav --- */
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: #EF4444; /* Brand Red */
+  margin-bottom: 48px;
+  padding-left: 12px;
+}
+
+.brand-logo-square {
+  background: #EF4444;
+  color: white;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1; /* Pushes logout to bottom */
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  text-decoration: none;
+  color: #4B5563;
+  border-radius: 10px;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.nav-item:hover {
+  background-color: #F3F4F6;
+  color: #111827;
+}
+
+.nav-item.active {
+  background-color: #FEF2F2;
+  color: #EF4444;
+}
+/* --- Dashboard Stats --- */
+.admin-header h1 {
+  font-size: 1.875rem;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 32px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+.stat-card {
+  background: white;
+  padding: 24px;
+  border-radius: 16px;
+  border: 1px solid #E5E7EB;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+.stat-label {
+  color: #6B7280;
+  font-size: 0.875rem;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.stat-value {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #111827;
+  margin: 0;
+}
+
+.stat-icon {
+  font-size: 1.5rem;
+  background: #F9FAFB;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+}
+
+/* --- Tables & Lists --- */
+.table-container, .activity-card {
+  background: white;
+  border-radius: 16px;
+  border: 1px solid #E5E7EB;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.admin-table th {
+  text-align: left;
+  background: #F9FAFB;
+  padding: 16px 24px;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #6B7280;
+  border-bottom: 1px solid #E5E7EB;
+}
+
+.admin-table td {
+  padding: 20px 24px;
+  border-bottom: 1px solid #F3F4F6;
+  font-size: 0.9375rem;
+}
+
+.status-pill {
+  padding: 6px 12px;
+  border-radius: 99px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.status-pill.pending { background: #ECFDF5; color: #10B981; }
+.status-pill.approved { background: #ECFDF5; color: #10B981; }
+.status-pill.unavailable { background: #FEE2E2; color: #991B1B; }
+
+.action-link {
+  background: none;
+  border: none;
+  color: #EF4444;
+  font-weight: 600;
+  cursor: pointer;
+  margin-right: 16px;
+  font-size: 0.875rem;
+}
+
+.action-link.complete { color: #10B981; }
+
+/* --- Activity List --- */
+.activity-card { padding: 24px; }
+.activity-card h3 { margin-bottom: 20px; font-size: 1.125rem; }
+
+.activity-list li {
+  padding: 16px 0;
+  border-bottom: 1px solid #F3F4F6;
+  display: flex;
+  justify-content: space-between;
+  color: #374151;
+}
+
+.activity-list li span {
+  color: #9CA3AF;
+  font-size: 0.8125rem;
+}
+
+/* --- Forms & Uploads --- */
+.admin-card {
+  background: white;
+  padding: 32px;
+  border-radius: 16px;
+  border: 1px solid #E5E7EB;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #374151;
+}
+
+.form-group input, .form-group select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #D1D5DB;
+  border-radius: 8px;
+  background-color: #F9FAFB;
+}
+
+.upload-dropzone {
+  border: 2px dashed #D1D5DB;
+  background: #F9FAFB;
+  border-radius: 12px;
+  padding: 48px;
+  text-align: center;
+  color: #6B7280;
+  margin-top: 16px;
+  transition: all 0.2s;
+}
+
+.upload-dropzone:hover {
+  border-color: #EF4444;
+  background: #FEF2F2;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end; /* Aligns buttons to the right */
+  gap: 16px;
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid #E5E7EB;
+}
+
+/* Header with Add Button */
+.admin-header-flex {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+}
+
+.btn-add {
+  background-color: #EF4444;
+  color: white;
+  text-decoration: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+
+.btn-add:hover {
+  background-color: #DC2626;
+  color: white;
+}
+
+/* Table Car Info Cell */
+.table-car-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.table-thumb {
+  width: 60px;
+  height: 40px;
+  object-fit: cover;
+  border-radius: 4px;
+  background: #eee;
+}
+
+.table-car-info p {
+  font-size: 0.8rem;
+  color: #6B7280;
+  margin: 0;
+}
+
+/* Table Actions */
+.table-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.icon-btn {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  border: 1px solid #E5E7EB;
+  background: white;
+  cursor: pointer;
+  color: #6B7280;
+  transition: all 0.2s;
+}
+
+.icon-btn.edit:hover {
+  background: #DBEAFE;
+  color: #2563EB;
+  border-color: #2563EB;
+}
+
+.icon-btn.delete:hover {
+  background: #FEE2E2;
+  color: #EF4444;
+  border-color: #EF4444;
+}
+
+/* Extra status color for Maintenance */
+.status-pill.maintenance {
+  background: #FEF3C7;
+  color: #92400E;
+}
+.status-pill.available {
+    background: #ECFDF5; 
+    color: #10B981;
+}
+.status-pill.booked {
+    background: #FEF2F2; 
+    color: #EF4444;
+}
+
+/* Base style for both buttons to ensure they are the same size */
+.btn-cancel, .btn-save {
+  padding: 10px 24px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none; /* Important for the Link component */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+/* Specific Style for Cancel Link */
+.btn-cancel {
+  background-color: white;
+  border: 1px solid #D1D5DB;
+  color: #374151;
+}
+
+.btn-cancel:hover {
+  background-color: #F9FAFB;
+  border-color: #9CA3AF;
+  color: #111827;
+}
+
+/* Specific Style for Save/Create Button */
+.btn-save {
+  background-color: #EF4444; /* Primary Red */
+  border: 1px solid #EF4444;
+  color: white;
+}
+
+.btn-save:hover {
+  background-color: #DC2626; /* Darker Red */
+  border-color: #DC2626;
+  box-shadow: 0 4px 6px -1px rgba(239, 68, 68, 0.2);
+}
+
+.btn-save:active {
+  transform: scale(0.98);
+}
+
+/* Back Link Styling */
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px; /* Space between the arrow icon and text */
+  color: #6B7280; /* Muted gray */
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-bottom: 24px;
+  transition: all 0.2s ease;
+  width: fit-content;
+}
+
+.back-link:hover {
+  color: #EF4444; /* Brand Red on hover */
+  transform: translateX(-4px); /* Subtle nudge to the left */
+}
+
+/* Optional: styling for the specific icon inside if using lucide-react */
+.back-link svg {
+  transition: transform 0.2s ease;
+}
+
+.back-link:hover svg {
+  stroke: #EF4444;
+}
